@@ -1,4 +1,5 @@
 import React from 'react'
+import PythonIcon from '@/components/svg/PythonIcon'
 
 export interface TechItem {
   name: string
@@ -25,6 +26,11 @@ export interface ProjectTechStackGridProps {
 // -------------------------------------------------------------
 // SVG Icons
 // -------------------------------------------------------------
+
+const ApiIcon = () => <span className='text-[10px] font-bold text-cyan-300'>API</span>
+const AwsIcon = () => <span className='text-[10px] font-bold text-orange-300'>AWS</span>
+const TerraformIcon = () => <span className='text-[10px] font-bold text-purple-300'>TF</span>
+const PipelineIcon = () => <span className='text-[10px] font-bold text-emerald-300'>CI</span>
 
 const NextJsIcon = () => (
   <svg className='w-4 h-4 shrink-0' viewBox='0 0 180 180' fill='none'>
@@ -613,22 +619,22 @@ export const CRM_TECH_CATEGORIES: TechCategory[] = [
   },
   {
     title: 'Backend & Base de Datos',
-    categoryBadge: 'Core API & Drizzle',
+    categoryBadge: 'Python APIs & PostgreSQL',
     accent: 'text-purple-400 border-purple-400/30 bg-purple-400/10',
     items: [
       {
-        name: 'NestJS',
-        role: 'Modular API / Core',
-        border: 'border-red-500/20',
-        bg: 'bg-red-500/[0.04]',
-        icon: <NestJsIcon />
+        name: 'Python + Flask',
+        role: 'External Data REST APIs',
+        border: 'border-yellow-500/20',
+        bg: 'bg-yellow-500/[0.04]',
+        icon: <PythonIcon />
       },
       {
-        name: 'Drizzle ORM',
-        role: 'Type-Safe High Perf',
-        border: 'border-lime-500/20',
-        bg: 'bg-lime-500/[0.04]',
-        icon: <DrizzleIcon />
+        name: 'Web Scraping / APIs',
+        role: 'SEACE Data Sync',
+        border: 'border-cyan-500/20',
+        bg: 'bg-cyan-500/[0.04]',
+        icon: <ApiIcon />
       },
       {
         name: 'PostgreSQL',
@@ -638,8 +644,8 @@ export const CRM_TECH_CATEGORIES: TechCategory[] = [
         icon: <PostgresIcon />
       },
       {
-        name: 'Tareas & Flujos',
-        role: 'Asignación & Bitácora',
+        name: 'Tasks & Workflows',
+        role: 'Assignments & Activity Log',
         border: 'border-amber-500/20',
         bg: 'bg-amber-500/[0.04]',
         icon: <TasksFlowIcon />
@@ -648,33 +654,40 @@ export const CRM_TECH_CATEGORIES: TechCategory[] = [
   },
   {
     title: 'DevOps & Ecosistema',
-    categoryBadge: 'VPS & Integraciones',
+    categoryBadge: 'AWS & Integrations',
     accent: 'text-emerald-400 border-emerald-400/30 bg-emerald-400/10',
     items: [
       {
-        name: 'Docker Compose',
-        role: 'Contenedores VPS',
-        border: 'border-blue-500/20',
-        bg: 'bg-blue-500/[0.04]',
-        icon: <DockerIcon />
+        name: 'AWS EC2',
+        role: 'Cloud Compute Instance',
+        border: 'border-orange-500/20',
+        bg: 'bg-orange-500/[0.04]',
+        icon: <AwsIcon />
       },
       {
-        name: 'VPS On-Premise',
-        role: 'Servidor CEAR',
+        name: 'Terraform',
+        role: 'Infrastructure as Code',
+        border: 'border-purple-500/20',
+        bg: 'bg-purple-500/[0.04]',
+        icon: <TerraformIcon />
+      },
+      {
+        name: 'CI/CD',
+        role: 'Automated Delivery',
         border: 'border-emerald-500/20',
         bg: 'bg-emerald-500/[0.04]',
-        icon: <VpsIcon />
+        icon: <PipelineIcon />
       },
       {
-        name: 'Sinergia Mailer',
-        role: 'Sync Leads Calificados',
+        name: 'Mailer Integration',
+        role: 'Qualified Lead Sync',
         border: 'border-orange-500/20',
         bg: 'bg-orange-500/[0.04]',
         icon: <SendGridIcon />
       },
       {
         name: 'SSL / HTTPS',
-        role: 'Acceso Seguro Interno',
+        role: 'Secure Access',
         border: 'border-teal-500/20',
         bg: 'bg-teal-500/[0.04]',
         icon: <ShieldLockIcon />

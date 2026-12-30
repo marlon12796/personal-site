@@ -101,7 +101,7 @@ export const ListProjects: React.FC = () => {
         title={h('professionalCase.crmTitle')}
         subtitle={h('professionalCase.crmSubtitle')}
         description={h('professionalCase.crmDescription')}
-        technologies={defaultTech}
+        technologies={['Next.js', 'TypeScript', 'Python', 'PostgreSQL', 'AWS']}
         slides={crmSlides}
         caseStudyHref='/projects/crm-interno'
         howItWasDoneText={h('professionalCase.howItWasDone')}

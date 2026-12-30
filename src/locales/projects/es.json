@@ -182,17 +182,17 @@
     "backText": "Volver a Proyectos",
     "role": "Desarrollador Full-Stack",
     "type": "Caso profesional • 2 meses de desarrollo",
-    "title": "CRM Interno & Prospección RNP",
+    "title": "CRM Comercial & Automatización de Prospección B2B",
     "institution": "CEAR Latinoamericano",
-    "subtitle": "Plataforma interna para centralizar y cualificar más de 200,000 entidades y proveedores del RNP: pipeline de prospección comercial, asignación de tareas del Jefe de Marketing a asesores y retroalimentación inteligente con el Sistema Mailer.",
+    "subtitle": "Plataforma interna para centralizar información institucional, representantes legales y oportunidades comerciales. Gestiona más de 200,000 entidades del RNP, automatiza flujos de prospección e integra datos de SEACE para detectar licitaciones y procesos de contratación pública.",
     "metrics": [
       {
         "label": "Entidades & Leads RNP",
         "value": "+200,000 registros"
       },
       {
-        "label": "Data & Performance",
-        "value": "Drizzle + PostgreSQL"
+        "label": "Datos & APIs",
+        "value": "Python + Flask"
       },
       {
         "label": "Roles Operativos",
@@ -205,17 +205,18 @@
     ],
     "businessProblem": {
       "title": "El Reto / Problema de Negocio",
-      "description": "Los asesores comerciales de CEAR y el Jefe de Marketing gestionaban la captación de prospectos directamente por llamadas y WhatsApp sin centralización, anotando el seguimiento en hojas de Excel dispersas. Esto provocaba pérdida masiva de datos, falta de visibilidad del rendimiento y desorden al abordar más de 200,000 proveedores del RNP. Los objetivos fueron:",
+      "description": "El equipo comercial de CEAR necesitaba una forma centralizada de gestionar información institucional, representantes legales y oportunidades B2B entre más de 200,000 entidades del RNP. El seguimiento manual dificultaba mantener los datos actualizados e identificar oportunidades de contratación pública. Los objetivos fueron:",
       "points": [
-        "Centralizar y estructurar una base de datos masiva de más de 200,000 entidades del Registro Nacional de Proveedores (RNP) en PostgreSQL mediante Drizzle ORM.",
-        "Eliminar las hojas de Excel dispersas mediante un módulo central de Leads con historial, bitácoras de llamadas y captura de correos electrónicos verificados.",
-        "Implementar un módulo de Tareas donde el Jefe de Marketing asigna lotes de prospectos a los asesores y supervisa su avance, efectividad y productividad en tiempo real.",
-        "Sinergia bidireccional con el Sistema Mailer: el CRM cualifica la base con llamadas comerciales y el Mailer retroalimenta aperturas para enfocar los envíos en leads con alto interés."
+        "Centralizar información institucional, representantes legales y oportunidades comerciales vinculadas a más de 200,000 entidades del Registro Nacional de Proveedores (RNP).",
+        "Gestionar la prospección B2B y el seguimiento comercial en un CRM compartido, en lugar de registros dispersos.",
+        "Integrar extracción y sincronización de datos de SEACE para detectar licitaciones y procesos de contratación pública.",
+        "Desarrollar APIs REST con Python y Flask para extraer, transformar y sincronizar datos comerciales de fuentes externas.",
+        "Conectar leads calificados con el Sistema Mailer de CEAR para apoyar campañas dirigidas y el seguimiento comercial."
       ]
     },
     "architecture": {
       "title": "Arquitectura Técnica & Decisiones",
-      "subtitle": "Solución fullstack de alto rendimiento construida en 2 meses por un solo desarrollador:",
+      "subtitle": "CRM full-stack e integración de datos externos desarrollado en 2 meses, con interfaz Next.js, APIs Python/Flask, PostgreSQL e infraestructura AWS:",
       "layers": {
         "frontend": {
           "name": "Frontend & Tablas de Alto Rendimiento (Next.js, TanStack Table & TypeScript)",
@@ -226,19 +227,19 @@
           ]
         },
         "backend": {
-          "name": "Backend Modular & Capa de Datos (NestJS, Drizzle ORM & PostgreSQL)",
+          "name": "APIs de Datos Externos & Base de Datos (Python, Flask y PostgreSQL)",
           "details": [
-            "NestJS con arquitectura modular, controllers desacoplados, servicios especializados por módulo (Leads, Entidades, Tareas) y guards RBAC para roles (Jefe de Marketing vs. Asesor Comercial).",
-            "Drizzle ORM sobre PostgreSQL: consultas tipadas ultrarrápidas, joins optimizados e índices compuestos para búsquedas instantáneas por RUC, razón social y estado.",
-            "Módulo de gestión de Tareas con asignación dinámica de lotes de prospectos y estados de seguimiento (Pendiente, En Proceso, Contactado, Descartado, Matriculado)."
+            "APIs REST con Python y Flask para extraer, transformar y sincronizar datos comerciales de fuentes externas.",
+            "Integración con SEACE para detectar licitaciones y procesos de contratación pública para la prospección comercial.",
+            "PostgreSQL centraliza información institucional, representantes legales, entidades RNP y seguimiento de oportunidades."
           ]
         },
         "devops": {
-          "name": "Infraestructura, VPS On-Premise & Sinergia con Mailer",
+          "name": "Infraestructura AWS, Terraform & Despliegue",
           "details": [
-            "Contenerización con Docker Compose para Next.js, API NestJS y PostgreSQL en el VPS On-Premise de CEAR, manteniendo soberanía total de datos sensibles de clientes.",
-            "Conexión estratégica con el Sistema Mailer de CEAR: los leads cualificados por los asesores se sincronizan para campañas dirigidas, y las aperturas del Mailer priorizan las llamadas del equipo comercial.",
-            "Seguridad de red, certificados SSL/TLS y copias de seguridad automáticas de la base de datos de prospección."
+            "Terraform aprovisiona y administra como código la infraestructura del proyecto en AWS EC2.",
+            "CI/CD automatiza el pipeline de entrega de la aplicación entre los entornos definidos.",
+            "El CRM intercambia leads calificados con el Sistema Mailer de CEAR para apoyar campañas dirigidas y el seguimiento comercial."
           ]
         }
       }
@@ -247,16 +248,16 @@
       "title": "Retos de Ingeniería Superados",
       "items": [
         {
-          "title": "Filtrado y Rendimiento sobre +200k Entidades RNP",
-          "description": "Manejar un catálogo de más de 200,000 registros sin degradación de velocidad mediante paginación eficiente en PostgreSQL con Drizzle ORM y tablas avanzadas con TanStack Table en Next.js."
+          "title": "Gestión de +200k Entidades RNP",
+          "description": "Centralizar y organizar más de 200,000 entidades del RNP en PostgreSQL para que el equipo comercial gestione registros y haga seguimiento de oportunidades B2B."
         },
         {
           "title": "Control de Tareas y Productividad Comercial",
           "description": "Diseño de un flujo operativo donde el Jefe de Marketing distribuye leads y asigna metas, permitiendo evaluar las tasas de contacto efectivo y cierre de cada asesor de forma transparente."
         },
         {
-          "title": "Ecosistema Integrado CRM ↔ Mailer",
-          "description": "Evitar silos de datos conectando el CRM con el motor masivo SendGrid/BullMQ para que los asesores llamen únicamente a prospectos calificados que previamente mostraron interés en las campañas."
+          "title": "Sincronización de Datos Externos: SEACE & CRM",
+          "description": "Desarrollar APIs con Python y Flask para extraer, transformar y sincronizar datos comerciales externos, incluidas oportunidades de contratación de SEACE, dentro del flujo del CRM."
         }
       ]
     },

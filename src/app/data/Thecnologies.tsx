@@ -194,10 +194,10 @@ export const technologies: Record<(typeof technologiesList)[number], TechnologyD
     color: 'text-green-100'
   },
 
-  Express: {
-    icon: <ExpressIcon />,
-    bgColor: 'bg-green-500/20',
-    color: 'text-green-100'
+  Python: {
+    icon: <PythonIcon />,
+    bgColor: 'bg-blue-500/20',
+    color: 'text-blue-100'
   },
   Angular: {
     icon: <AngularIcon />,
@@ -252,7 +252,7 @@ export const technologies: Record<(typeof technologiesList)[number], TechnologyD
 }
 export const mainTechnologies: { [key: string]: TechnologiesList } = {
   Frontend: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'],
-  Backend: ['Node.js', 'Express', 'PostgreSQL', 'NestJS'],
+  Backend: ['Node.js', 'Python', 'PostgreSQL', 'NestJS'],
   'Cloud & DevOps': ['AWS', 'Docker', 'GitHub Actions', 'Cloudflare'],
   'UI & Performance': ['Responsive Design', 'Accessibility', 'Performance']
 }

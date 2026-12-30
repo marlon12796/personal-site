@@ -1,7 +1,7 @@
 'use client'
 
 import { motion, type TargetAndTransition, type Transition } from 'framer-motion'
-import { ArrowRight, ChevronDown, Globe, Mail, Shield, Zap } from 'lucide-react'
+import { ArrowRight, ChevronDown, Download, Globe, Mail, Shield, Zap } from 'lucide-react'
 import Link from 'next/link'
 import { useTranslations } from 'next-intl'
 import { Hero3DCard } from './Hero3DCard'
@@ -111,6 +111,15 @@ export const Hero = () => {
               <Mail className='w-4 h-4 text-slate-300' />
               <span>{t('contactMe')}</span>
             </Link>
+
+            <a
+              href='/static/cv.pdf'
+              download
+              className='px-7 py-3.5 rounded-xl font-semibold border border-cyan-400/30 bg-cyan-400/10 text-cyan-100 hover:bg-cyan-400/20 hover:border-cyan-300/50 backdrop-blur-md hover:scale-[1.02] transition-all duration-300 flex items-center gap-2'
+            >
+              <Download className='w-4 h-4' />
+              <span>{t('downloadCV')}</span>
+            </a>
           </motion.div>
         </div>
 

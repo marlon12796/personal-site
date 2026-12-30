@@ -21,9 +21,9 @@ export function generateStaticParams() {
 export const dynamic = 'force-static'
 
 export const metadata: Metadata = {
-  title: 'CRM Interno & Prospección RNP | Caso Profesional Full-Stack',
+  title: 'CRM Comercial & Prospección B2B | Caso Profesional Full-Stack',
   description:
-    'Arquitectura y desarrollo del CRM interno de CEAR Latinoamericano: gestión de +200k entidades RNP, pipeline de leads, control de tareas y sinergia con el Sistema Mailer con Next.js, NestJS, Drizzle y PostgreSQL.'
+    'CRM comercial de CEAR Latinoamericano para prospección B2B, gestión de +200k entidades RNP e integración de datos de SEACE, desarrollado con Next.js, Python, Flask y PostgreSQL.'
 }
 
 type Props = {
@@ -63,7 +63,7 @@ const Page = async ({ params }: Props) => {
   const businessPoints = t.raw('businessProblem.points') as string[]
   const engineeringChallenges = t.raw('engineeringChallenges.items') as EngineeringItem[]
 
-  // 3-layer bento grid: Frontend & Tablas (7 cols), Backend & Drizzle (5 cols), DevOps & Ecosistema (full width)
+  // 3-layer bento grid: frontend, Python/Flask data APIs, and cloud infrastructure.
   const architectureLayers: ArchitectureLayer[] = [
     {
       badge: 'Capa 01 • Frontend & Tablas Masivas',
@@ -80,7 +80,7 @@ const Page = async ({ params }: Props) => {
       dotGlow: 'shadow-[0_0_8px_rgba(139,92,246,0.7)]'
     },
     {
-      badge: 'Capa 02 • Core Backend & Drizzle ORM',
+      badge: 'Capa 02 • APIs Python/Flask & PostgreSQL',
       badgeColor: 'text-purple-300 border-purple-400/30 bg-purple-400/10',
       colSpan: 'lg:col-span-5',
       gradient: 'from-[#220d2e]/80 via-[#150620]/90 to-[#050b14]',
@@ -88,7 +88,7 @@ const Page = async ({ params }: Props) => {
       name: t('architecture.layers.backend.name'),
       color: 'text-purple-400',
       borderColor: 'border-purple-400/30 hover:border-purple-400/60 shadow-[0_0_30px_rgba(168,85,247,0.08)]',
-      chips: ['NestJS API', 'Drizzle ORM', 'PostgreSQL (+200k RNP)', 'Roles & Permisos RBAC'],
+      chips: ['Python', 'Flask REST APIs', 'PostgreSQL (+200k RNP)', 'Web Scraping / APIs', 'SEACE Sync'],
       details: t.raw('architecture.layers.backend.details') as string[],
       dotColor: 'bg-purple-400',
       dotGlow: 'shadow-[0_0_8px_rgba(168,85,247,0.7)]'
@@ -102,7 +102,7 @@ const Page = async ({ params }: Props) => {
       name: t('architecture.layers.devops.name'),
       color: 'text-emerald-400',
       borderColor: 'border-emerald-400/30 hover:border-emerald-400/60 shadow-[0_0_30px_rgba(52,211,153,0.08)]',
-      chips: ['Docker Compose', 'VPS On-Premise', 'Sinergia CRM ↔ Mailer', 'SSL / HTTPS Interno'],
+      chips: ['AWS EC2', 'Terraform', 'CI/CD', 'Sinergia CRM ↔ Mailer', 'SSL / HTTPS'],
       details: t.raw('architecture.layers.devops.details') as string[],
       dotColor: 'bg-emerald-400',
       dotGlow: 'shadow-[0_0_8px_rgba(52,211,153,0.7)]'
