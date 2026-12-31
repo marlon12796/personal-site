@@ -227,7 +227,7 @@ const DeployPipelineIcon = () => (
   </svg>
 )
 
-const DrizzleIcon = () => (
+const _DrizzleIcon = () => (
   <svg className='w-4 h-4 shrink-0' viewBox='0 0 24 24' fill='none'>
     <path d='M12 2L5 13h6l-2 9 9-13h-6l2-9z' fill='#C5F74F' />
   </svg>
