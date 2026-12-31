@@ -194,11 +194,6 @@ export const technologies: Record<(typeof technologiesList)[number], TechnologyD
     color: 'text-green-100'
   },
 
-  Python: {
-    icon: <PythonIcon />,
-    bgColor: 'bg-blue-500/20',
-    color: 'text-blue-100'
-  },
   Angular: {
     icon: <AngularIcon />,
     bgColor: 'bg-purple-500/20',
@@ -208,6 +203,11 @@ export const technologies: Record<(typeof technologiesList)[number], TechnologyD
     icon: <NestjsIcon />,
     bgColor: 'bg-gray-400/20',
     color: 'text-teal-100'
+  },
+  Express: {
+    icon: <ExpressIcon />,
+    bgColor: 'bg-gray-400/20',
+    color: 'text-gray-100'
   },
   'Node.js': {
     icon: <NodejsIcon />,
